@@ -1,6 +1,30 @@
 # skills-tools
 
-Engineering and research skills for Codex, Cursor and Claude Code. Each folder under `skills/` can be used independently. The guides are Markdown with local references. No executable helpers, agent pools or platform-specific setup are required by the workflows.
+Engineering and research skills for Codex, Cursor and Claude Code. Each folder under `skills/` can be used independently. The guides are Markdown with local references and require no bundled executables.
+
+## Set up a new device
+
+### 1. Install the skills
+
+With [Node.js 22.20 or later](https://github.com/vercel-labs/skills/blob/main/package.json) and npm, run the following command to install all skills for your user account. The `--copy` flag keeps the installation independent of a working checkout and avoids symlinks.
+
+```bash
+npx skills add Pat1ence-coder/skills-tools \
+  --agent codex cursor claude-code \
+  --skill '*' --global --copy
+```
+
+To install from a local checkout, run the same command from its root with `.` in place of `Pat1ence-coder/skills-tools`. To install only in one project, omit `--global`. For selected skills, replace `'*'` with their names. See the [agent directories](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) and [installation options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
+
+### 2. Apply shared preferences
+
+Installation alone does not change user instructions. For consistent defaults across projects, ask one agent on the device to run [setup-skills-tools](skills/setup-skills-tools/SKILL.md). You can name just one client or request a read-only preview.
+
+> 使用 setup-skills-tools 初始化本机已安装的 Codex、Claude Code 和 Cursor 的全局协作规则，保留已有个人设置。
+
+Setup copies the [shared instruction block](skills/setup-skills-tools/references/global-instructions.md) into the active [Codex user instructions](https://developers.openai.com/codex/guides/agents-md) and [Claude Code user instructions](https://code.claude.com/docs/en/memory). If the agent cannot access [Cursor User Rules](https://cursor.com/docs/context/rules), paste the block it returns into **Customize → Rules → User Rules**. Keep personal edits outside the block. This repository's [AGENTS.md](AGENTS.md) stays local to the project.
+
+Open a fresh session to check the result. For example, ask the agent to explain how it would investigate a training hang without running a job. Check that it restates the goal and names the principles behind its choices.
 
 ## Choosing a skill
 
@@ -8,6 +32,7 @@ Choose the smallest scope that answers the question. Each `SKILL.md` tells you w
 
 | Start with | Use it for | Example |
 |---|---|---|
+| [setup-skills-tools](skills/setup-skills-tools/SKILL.md) | Initialize, preview or refresh user instructions | Preview the shared rules for this device without writing anything. |
 | [pragmatic-collaboration](skills/pragmatic-collaboration/SKILL.md) | Goals, decisions, investigation, authorization and handoff | Why was this design chosen? |
 | [pragmatic-code-engineering](skills/pragmatic-code-engineering/SKILL.md) | Implementation, debugging, review and refactoring | Why do two workers overwrite one result? |
 | [pragmatic-verification](skills/pragmatic-verification/SKILL.md) | Equivalence, performance claims, regressions and downstream impact | Does this check exercise the changed path? |
@@ -18,55 +43,13 @@ Choose the smallest scope that answers the question. Each `SKILL.md` tells you w
 
 For a loss change after a restart, start with [checkpoint resumption](skills/ml-infra/playbooks/checkpoint-resumption.md). If the first mismatch is in how the loss is averaged, follow [implementation review](skills/ml-algorithm/playbooks/implementation-review.md). If only aggregate scores are available, [metric interpretation](skills/ml-experiment/playbooks/metric-interpretation.md) helps bound the claim.
 
-## Persistent project instructions
-
-Installing individual skills does not put this repository's [project instructions](AGENTS.md) in another project. For consistent behavior even when no skill is selected, include the following in the persistent instructions used by that project.
-
-> Restate the goal and material constraints at the start of each new task. In each reply, list the engineering principles that shaped the decision and the choice each affected. Keep this framing outside deliverables and respect exact output formats.
->
-> Default to one agent. Check authorization and resource limits before paid work, additional agents, GPU jobs or external writes. Reversibility does not grant permission.
-
-Use existing authorization within its scope. The guides describe checks and decision criteria. Reading one does not launch a job, approve spending or authorize changes to a repository.
-
-## Installation
-
-Requires [Node.js 22.20 or later](https://github.com/vercel-labs/skills#install-a-skill) and npm.
-
-Run this command from your project directory, then follow the prompts to select the skills and coding agents. Skills are installed to the current project by default.
-
-```bash
-npx skills add https://github.com/Pat1ence-coder/skills-tools
-```
-
-### Install for multiple agents
-
-To make the selected skills available across projects in Cursor, Claude Code, and Codex, run:
-
-```bash
-npx skills add https://github.com/Pat1ence-coder/skills-tools \
-  --agent cursor claude-code codex \
-  --global
-```
-
-Omit `--global` to install for these agents in the current project. Choose the recommended symlink method to share one copy of a skill across agents.
-
-For the project and global paths used by your CLI version, see the [supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) and [installation options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
-
 ## Updating skills
 
-Use these commands to refresh skills installed through `skills add` from their recorded sources. Run project updates from the target project directory.
+Repeat the [install command](#1-install-the-skills) with `--copy` to refresh the files and include new skills. If you use shared preferences, ask the agent to refresh them too.
 
-| What to update | Command |
-|---|---|
-| All globally installed skills | `npx skills update --global` |
-| All skills in the current project | `npx skills update --project` |
-| One globally installed skill | `npx skills update pragmatic-collaboration --global` |
+> 使用 setup-skills-tools 更新全局协作规则。只同步 skills-tools 管理的区块，内容相同时跳过。
 
-Agents sharing a skill through symlinks use the updated content together. To add a newly published skill, rerun the installation command and select it.
-
-For a skill linked directly to a local checkout, update that checkout instead; the link reads its current files.
-
-See the [update options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-update) for details.
+Setup checks for a single pair of `<!-- skills-tools:begin -->` and `<!-- skills-tools:end -->` markers. It leaves unrelated text alone and reports conflicts. If you remove the skill later, the copied preferences remain until you remove that block separately.
 
 ## Managing installed skills
 
