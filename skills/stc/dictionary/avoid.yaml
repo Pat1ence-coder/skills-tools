@@ -1,5 +1,5 @@
 # STC 不推荐写法
-# 按真实 AI 中文输出中的出现次数排定先后。格式见 README.md。
+# 格式见 README.md。示例中补充的具体事实必须有依据。
 
 - avoid: 应 / 应当 / 务必 / 一定要
   type: 强度词
@@ -33,8 +33,8 @@
   why: 说不清是要求还是推荐，做不到时算不算违反也不清楚
   use: 宜
   examples:
-    - before: 最好为每个函数写注释。
-      after: 宜为每个公开函数写注释。
+    - before: 最好注明指标的统计范围。
+      after: 宜注明指标的统计范围。
   profiles: [for-instruction-writing]
 
 - avoid: 不应 / 不要 / 禁止 / 严禁 / 切勿
@@ -84,7 +84,7 @@
   use: 写具体状态：上线、开始执行、交付
   examples:
     - before: 新流程下周落地。
-      after: 新流程下周一开始执行。
+      after: 新流程下周开始执行。
 
 - avoid: 链路
   type: 行话

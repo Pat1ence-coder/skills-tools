@@ -1,5 +1,33 @@
 # skills-tools
 
+Engineering and research skills for Codex, Cursor and Claude Code. Each folder under `skills/` can be used independently. The guides are Markdown with local references. No executable helpers, agent pools or platform-specific setup are required by the workflows.
+
+## Choosing a skill
+
+Choose the smallest scope that answers the question. Each `SKILL.md` tells you which supporting file to open. Skip the rest. The examples name a starting point, not a required sequence.
+
+| Start with | Use it for | Example |
+|---|---|---|
+| [pragmatic-collaboration](skills/pragmatic-collaboration/SKILL.md) | Goals, decisions, investigation, authorization and handoff | Why was this design chosen? |
+| [pragmatic-code-engineering](skills/pragmatic-code-engineering/SKILL.md) | Implementation, debugging, review and refactoring | Why do two workers overwrite one result? |
+| [pragmatic-verification](skills/pragmatic-verification/SKILL.md) | Equivalence, performance claims, regressions and downstream impact | Does this check exercise the changed path? |
+| [ml-infra](skills/ml-infra/SKILL.md) | Distributed execution, restarts, memory, throughput and input pipelines | Which rank stopped making progress first? |
+| [ml-algorithm](skills/ml-algorithm/SKILL.md) | Objectives, gradients, reference calculations and numerical differences | Does the reduction weight each valid token equally? |
+| [ml-experiment](skills/ml-experiment/SKILL.md) | Experimental design, baselines, reproducibility and interpretation | Can these two runs support a quality comparison? |
+| [stc](skills/stc/SKILL.md) | Clear technical Chinese for chat, documentation, research, UI and instructions | 怎样向未参与实验的人解释一次续训偏差？ |
+
+For a loss change after a restart, start with [checkpoint resumption](skills/ml-infra/playbooks/checkpoint-resumption.md). If the first mismatch is in how the loss is averaged, follow [implementation review](skills/ml-algorithm/playbooks/implementation-review.md). If only aggregate scores are available, [metric interpretation](skills/ml-experiment/playbooks/metric-interpretation.md) helps bound the claim.
+
+## Persistent project instructions
+
+Installing individual skills does not put this repository's [project instructions](AGENTS.md) in another project. For consistent behavior even when no skill is selected, include the following in the persistent instructions used by that project.
+
+> Restate the goal and material constraints at the start of each new task. In each reply, list the engineering principles that shaped the decision and the choice each affected. Keep this framing outside deliverables and respect exact output formats.
+>
+> Default to one agent. Check authorization and resource limits before paid work, additional agents, GPU jobs or external writes. Reversibility does not grant permission.
+
+Use existing authorization within its scope. The guides describe checks and decision criteria. Reading one does not launch a job, approve spending or authorize changes to a repository.
+
 ## Installation
 
 Requires [Node.js 22.20 or later](https://github.com/vercel-labs/skills#install-a-skill) and npm.
@@ -22,17 +50,7 @@ npx skills add https://github.com/Pat1ence-coder/skills-tools \
 
 Omit `--global` to install for these agents in the current project. Choose the recommended symlink method to share one copy of a skill across agents.
 
-### Installation directories
-
-The following paths reflect `skills` CLI 1.8.1. Cursor and Codex share the `.agents/skills/` directory at the selected scope. Project paths are relative to the directory where you run the command; `~` is your home directory. Each skill has its own subdirectory.
-
-| Agent | Project installation | Global installation (`--global`) |
-|---|---|---|
-| Cursor | `.agents/skills/` | `~/.agents/skills/` |
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
-| Codex | `.agents/skills/` | `~/.agents/skills/` |
-
-See the [supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) and [installation options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) for details.
+For the project and global paths used by your CLI version, see the [supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) and [installation options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
 
 ## Updating skills
 

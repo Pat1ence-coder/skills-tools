@@ -3,12 +3,14 @@
 STC 的规则分两层：
 
 - **通用规则**（[`for-all.md`](for-all.md)）：所有文字都适用，编号 G。
-- **场景规则**：按在写哪类文字分四个场景，补充通用规则。两者不一致时，以场景规则为准。
+- **场景规则**：按读者和用途分六个场景，补充通用规则。两者不一致时，以场景规则为准。
 
 | 场景 | 文件 | 编号 |
 |---|---|---|
 | for chat | [`for-chat.md`](for-chat.md) | C |
 | for document | [`for-document.md`](for-document.md) | D |
+| for technical explanation | [`for-technical-explanation.md`](for-technical-explanation.md) | T |
+| for research | [`for-research.md`](for-research.md) | R |
 | for web dev | [`for-web-dev.md`](for-web-dev.md) | W |
 | for instruction writing | [`for-instruction-writing.md`](for-instruction-writing.md) | I |
 
@@ -20,10 +22,12 @@ STC 的规则分两层：
 |---|---|---|
 | 正在对话的人 | 得到回复 | for chat |
 | 人 | 理解内容、评审或决策：报告、方案、手册、会议纪要、代码注释、提交说明、日志、PR、RFC、技术博客 | for document |
+| 需要理解机制的读者 | 理解技术原理、追溯设计动机、判断变更影响 | for technical explanation |
+| 研究人员和评审者 | 解读论文、判断实验结论、比较研究结果 | for research |
 | 产品的用户 | 在网页或应用界面上看到 | for web dev |
 | agent | 照着执行：系统提示词、AGENTS.md、CLAUDE.md、skill、给 agent 的工作流程 | for instruction writing |
 
-同一份文字只按一个场景写。一份文档里引用界面文字时，被引用的界面文字按 for web dev 写，文档本身按 for document 写。
+按各部分的用途选择规则。例如，文档中的界面文字按 for web dev 写，技术推导按 for technical explanation 写，实验分析按 for research 写，正文结构按 for document 组织。
 
 PR 描述、RFC 和技术博客按 for document 的 D9 及对应的 D10、D11、D12 写；具体文稿规则优先于通用规则和普通文档规则。发布在网页上的技术文章正文仍属于 for document。
 
@@ -40,7 +44,7 @@ STC 的规则本身按 for instruction writing 写。强度分四级，结构参
 
 ## 每条规则的写法
 
-每条规则包含一句规则、原因和例子；需要补充的信息写在“说明”里。例子里“✗”是不推荐的写法，“✓”是推荐的写法。例子使用通用名称，不针对任何真实的个人或企业。
+规则可附原因、说明和例子。例子里“✗”是不推荐的写法，“✓”是推荐的写法。例子使用通用名称，不针对任何真实的个人或企业。
 
 ## 规则一览
 
@@ -55,7 +59,7 @@ STC 的规则本身按 for instruction writing 写。强度分四级，结构参
 | G5 | 程度词和模糊量词换成数字或具体事实 |
 | G6 | 不用营销词和套话 |
 | G7 | 不用口号句式 |
-| G8 | 缩写和代号第一次出现时附全称或解释 |
+| G8 | 首次解释读者不熟悉的缩写和代号 |
 | G9 | 一句只讲一件事 |
 | G10 | 条件写在前面 |
 | G11 | 用主动句 |
@@ -76,8 +80,8 @@ STC 的规则本身按 for instruction writing 写。强度分四级，结构参
 | 编号 | 规则 |
 |---|---|
 | C1 | 自称“我”，称对方“你”；说到组织写名称 |
-| C2 | 第一句回答问题 |
-| C3 | 不寒暄，不复述问题，不用感叹号 |
+| C2 | 开始时说明目标，回答时先给结论 |
+| C3 | 不寒暄，不照抄问题，不用感叹号 |
 | C4 | 说到事实和数字给出处 |
 | C5 | 长回答分层组织 |
 | C6 | 主动发起对话时说清三件事 |
@@ -102,6 +106,24 @@ STC 的规则本身按 for instruction writing 写。强度分四级，结构参
 | D10 | PR 描述服务于代码评审 |
 | D11 | RFC 服务于方案讨论和决策 |
 | D12 | 技术博客服务于理解和复现 |
+
+### for technical explanation
+
+| 编号 | 规则 |
+|---|---|
+| T1 | 从读者的具体问题开始 |
+| T2 | 沿着一个输入解释运行机制 |
+| T3 | 区分设计动机与修改影响 |
+| T4 | 让推导可以复核 |
+
+### for research
+
+| 编号 | 规则 |
+|---|---|
+| R1 | 说明要判断的研究问题 |
+| R2 | 保留比较口径 |
+| R3 | 分开描述差异、原因和验收 |
+| R4 | 按复核需要保留细节 |
 
 ### for web dev
 

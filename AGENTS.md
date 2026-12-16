@@ -1,4 +1,9 @@
-先阅读 `pragmatic-code-engineering`, `pragmatic-collaboration` 和 `stc`。
+## 任务与回复
+
+- 新任务开始时，用自己的话复述目标、预期结果和关键约束。目标明确时直接推进。目标或约束发生实质变化时，更新理解。
+- 每次面向用户的回复都列出影响当前决策的工程原则，说明每条原则具体改变了什么选择。短回复可用一行。原则写在对话里，不混入交付给其他读者的正文。遵循用户明确指定的输出格式。
+- 以本仓库 `skills/` 的文件为准。协作和授权判断见 [pragmatic-collaboration](skills/pragmatic-collaboration/SKILL.md)，中文表达见 [stc](skills/stc/SKILL.md)。其余按 [任务索引](README.md#choosing-a-skill) 选择，只读当前任务需要的流程。
+- 默认由单个 agent 完成。需要额外额度的多代理并行、重复评审和昂贵计算必须在已确认的授权与预算内。可撤销性不能代替授权。
 
 ## 不确定事项的处理
 
