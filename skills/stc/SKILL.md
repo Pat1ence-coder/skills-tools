@@ -1,9 +1,9 @@
 ---
 name: stc
 description: >-
-  STC（简明技术性中文）。写作、改写、审阅中文，解释技术机制与研究结果，
-  统一术语，编写文档、界面文字、任务回执和 agent 指令。
-  Use for clear technical Chinese, including ML research and engineering explanations.
+  STC（简明技术性中文）。适用于所有中文回复，包括普通问答、进度通知和任务回执。
+  写作、改写、审阅中文，解释技术机制与研究结果，统一文档、界面和 agent 指令中的术语。
+  Use for Chinese conversation, technical writing and research explanations.
 ---
 
 # STC 简明技术性中文

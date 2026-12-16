@@ -1,30 +1,61 @@
 # skills-tools
 
-Engineering and research skills for Codex, Cursor and Claude Code. Each folder under `skills/` can be used independently. The guides are Markdown with local references and require no bundled executables.
+Engineering and research skills for Codex, Cursor and Claude Code. Each folder under `skills/` can be used independently. The Markdown guides include local references. Setup also ships a read-only installation check that uses only Node.js built-ins.
 
-## Set up a new device
+## Install from a GitHub link
 
-### 1. Install the skills
+Give an agent with access to the target device one request. No local checkout or separate setup prompt is needed.
 
-With [Node.js 22.20 or later](https://github.com/vercel-labs/skills/blob/main/package.json) and npm, run the following command to install all skills for your user account. The `--copy` flag keeps the installation independent of a working checkout and avoids symlinks.
+> 请保留本机已有的个人设置，按 README 安装并初始化 https://github.com/Pat1ence-coder/skills-tools
+
+**For the installing agent**
+
+1. When asked to install or update this collection, open [setup-skills-tools](skills/setup-skills-tools/SKILL.md) from the requested repository revision. Read it directly even if the skill is not yet in the client's catalog. Respect narrower requests such as a project-only install, an explicit subset or a preview.
+2. Follow the install steps there for the requested or detected clients. After copying, **continue in this same task** with the installed setup instructions and their [bundled preferences](skills/setup-skills-tools/references/global-instructions.md). No second invocation is required. Keep the repository's own [AGENTS.md](AGENTS.md) in the repository.
+3. Run the [installation check](#verify-an-installation) for each selected client before and after initialization. Report file installation, persistent configuration and any evidence of loading or behavior. If Cursor User Rules cannot be edited here, provide the exact text and mark that step as manual.
+
+The agent performs initialization using the client's available file or settings tools. The installer copies skill folders. Neither `npx skills add` nor `npx skills install` runs the Markdown setup instructions. A bare URL outside an installation request may only open the repository.
+
+### Manual installation
+
+With [Node.js 22.20 or later](https://github.com/vercel-labs/skills/blob/main/package.json) and npm, this command installs independent copies for all three clients. Omit any clients you do not use. Check the source and any local changes first. The `--yes` flag skips interactive confirmation and can replace existing copies.
 
 ```bash
 npx skills add Pat1ence-coder/skills-tools \
   --agent codex cursor claude-code \
-  --skill '*' --global --copy
+  --skill '*' --global --copy --yes
 ```
 
 To install from a local checkout, run the same command from its root with `.` in place of `Pat1ence-coder/skills-tools`. To install only in one project, omit `--global`. For selected skills, replace `'*'` with their names. See the [agent directories](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) and [installation options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
 
-### 2. Apply shared preferences
+### Initialize existing copies
 
-Installation alone does not change user instructions. For consistent defaults across projects, ask one agent on the device to run [setup-skills-tools](skills/setup-skills-tools/SKILL.md). You can name just one client or request a read-only preview.
+After a manual installation, or if an agent stopped after copying files, ask an agent on that device to use the installed setup skill. You can name one client or request a read-only preview.
 
 > 使用 setup-skills-tools 初始化本机已安装的 Codex、Claude Code 和 Cursor 的全局协作规则，保留已有个人设置。
 
-Setup copies the [shared instruction block](skills/setup-skills-tools/references/global-instructions.md) into the active [Codex user instructions](https://developers.openai.com/codex/guides/agents-md) and [Claude Code user instructions](https://code.claude.com/docs/en/memory). If the agent cannot access [Cursor User Rules](https://cursor.com/docs/context/rules), paste the block it returns into **Customize → Rules → User Rules**. Keep personal edits outside the block. This repository's [AGENTS.md](AGENTS.md) stays local to the project.
+Setup merges the shared block into the active [Codex user instructions](https://developers.openai.com/codex/guides/agents-md) and [Claude Code user instructions](https://code.claude.com/docs/en/memory). If the agent cannot access [Cursor User Rules](https://cursor.com/docs/context/rules), paste the block it returns into **Customize → Rules → User Rules**. Keep personal edits outside the block.
 
-Open a fresh session to check the result. For example, ask the agent to explain how it would investigate a training hang without running a job. Check that it restates the goal and names the principles behind its choices.
+The block points to the independent [stc skill](skills/stc/SKILL.md) for all Chinese replies, including ordinary questions. To check default behavior, start a fresh chat and ask “训练日志里的 step 和优化器更新次数为什么可能不同？” Look for a restated goal, the principles behind the answer and a clear explanation. A response that sounds right alone cannot establish that the client read the skill.
+
+## Verify an installation
+
+The [verifier](skills/setup-skills-tools/scripts/verify-install.mjs) travels with `setup-skills-tools`. Run it offline with Node.js 18.19 or later. It reads files without editing them, starting an agent or contacting a service. On a new device, use the installed copy, even if the original checkout is unavailable.
+
+```bash
+node ~/.agents/skills/setup-skills-tools/scripts/verify-install.mjs --agent codex
+node ~/.claude/skills/setup-skills-tools/scripts/verify-install.mjs --agent claude-code
+node ~/.agents/skills/setup-skills-tools/scripts/verify-install.mjs --agent cursor
+```
+
+Use the paths reported at install time for custom directories. Repeat `--agent` for multiple clients or omit it to check all three. Codex and Cursor share the CLI's global skill directory. The verifier checks the requested files even if the corresponding application is not running.
+
+- The default check compares installed content with the local skills lock, then checks the managed instructions. It cannot tell whether a newer commit is available. It honors `CODEX_HOME`, a nonempty `AGENTS.override.md`, and `CLAUDE_CONFIG_DIR`.
+- With a trusted checkout, run `node skills/setup-skills-tools/scripts/verify-install.mjs --source .` from its root to compare directly against that version, including uncommitted files. Use this mode if the installer did not write a compatible lock.
+- Use `--files-only` before setup. For a project installation use `--project DIRECTORY`. For a subset repeat `--skill NAME`. Project and subset checks skip user instructions.
+- For Cursor, compare a user-provided plain-text copy of User Rules with `--cursor-rules FILE`, or check them in the client. A text match alone cannot prove the live settings were loaded.
+
+Exit code **0** means the requested file checks passed, **1** means a check failed, and **2** means only a manual Cursor check remains. A successful file check does not establish that the client has loaded or followed the instructions.
 
 ## Choosing a skill
 
@@ -34,19 +65,29 @@ Choose the smallest scope that answers the question. Each `SKILL.md` tells you w
 
 | Start with | Use it for | Example |
 |---|---|---|
-| [setup-skills-tools](skills/setup-skills-tools/SKILL.md) | Initialize, preview or refresh user instructions | Preview the shared rules for this device without writing anything. |
+| [setup-skills-tools](skills/setup-skills-tools/SKILL.md) | Install and initialize from a repository link, refresh or preview | Preview the shared rules for this device without writing anything. |
 | [pragmatic-collaboration](skills/pragmatic-collaboration/SKILL.md) | Goals, decisions, investigation, authorization and handoff | Why was this design chosen? |
 | [bro](skills/bro/SKILL.md) | Restate one reply plainly | 用更简单的话解释上一条回复，保留原来的数字和限制。 |
 | [catch-up](skills/catch-up/SKILL.md) | Changes in this chat and outstanding decisions | 从我上次发言到现在，有什么变化？还有什么需要我决定？ |
 | [ketchup-video](skills/ketchup-video/SKILL.md) | An explicitly requested subtitled progress video | 用已有图表做一个简短的进度视频，待决定事项用文字列出。 |
 | [recall](skills/recall/SKILL.md) | Recover a topic across authorized project records and check what still holds | Where did we leave off on the sampler fix? |
 | [reflect](skills/reflect/SKILL.md) | Extract durable lessons from an interaction | What should we change in our guidance after this review? |
-| [automate-me](skills/automate-me/SKILL.md) | Draft or update a personal working-style skill | 根据我明确说过的偏好起草一个研究评审 skill，先给草稿。 |
+| [automate-me](skills/automate-me/SKILL.md) | Extract habits across authorized conversations and incrementally update a personal skill | 结合上次的复核摘要，只检查新增或有变化的对话。 |
 | [reframe](skills/reframe/SKILL.md) | Clarify an ambiguous problem and find the right concepts | “通信慢”可能指哪些不同的问题？怎么区分？ |
 | [sharpen](skills/sharpen/SKILL.md) | Turn a known goal into a prompt with a checkable result | 帮我把“比较两次训练吞吐量”改写成可复核的请求。 |
 | [stc](skills/stc/SKILL.md) | Clear technical Chinese for chat, documentation, research, UI and instructions | 怎样向未参与实验的人解释一次续训偏差？ |
 
 Use [session resumption](skills/pragmatic-collaboration/playbooks/session-resumption.md) for an existing handoff. Use `recall` when evidence is scattered across runs or revisions. It can work from project artifacts alone and does not transfer chats between devices. For an update confined to this conversation, use `catch-up`. The optional video version needs an available renderer and a way to inspect the result. It falls back to text when either is missing.
+
+### Capture working preferences across chats
+
+Ask `automate-me` to review a defined topic, project and period. It works on demand with the [history sources](skills/automate-me/references/history.md) available to the current client. If it cannot search prior sessions directly, it can use selected exports or excerpts. Installing the skill does not synchronize conversations or start a background process.
+
+> 用 automate-me 查看当前项目近两周已授权的 Codex 对话和我提供的 Claude Code、Cursor 导出，提取我对训练性能报告的偏好。先给个人 skill 草稿和复核摘要，不写文件。
+
+For a refresh, supply the current skill and the previous [review summary](skills/automate-me/references/incremental.md#review-summary), or point to their authorized locations. Progress is tracked separately for each source. Keep private progress outside the skill and Git worktrees. A preview changes neither the skill nor saved progress.
+
+> 用 automate-me 结合这份复核摘要和已有的个人 skill，继续检查同一项目的训练性能报告偏好，更新到今天。补查上次缺失的对话，保留手工修改，只应用已确认的偏好，把冲突和待确认项列给我。
 
 ### Engineering and research
 
@@ -69,7 +110,7 @@ Several workflows draw on [pstack](https://github.com/cursor/plugins/tree/main/p
 
 ## Updating skills
 
-Repeat the [install command](#1-install-the-skills) with `--copy` to refresh the files and include new skills. If you use shared preferences, ask the agent to refresh them too.
+Ask the agent to [update from the same link](#install-from-a-github-link) to refresh both files and preferences. For a manual update, repeat the [install command](#manual-installation) with `--copy` and refresh the installed preferences.
 
 > 使用 setup-skills-tools 更新全局协作规则。只同步 skills-tools 管理的区块，内容相同时跳过。
 
