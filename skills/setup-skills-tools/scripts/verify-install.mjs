@@ -48,7 +48,9 @@ function inventory(root, checkout) {
   check(managedBlock(text) === text, 'invalid setup template')
   const names = new Set([setup])
   for (const [, name] of text.matchAll(/`([a-z0-9]+(?:-[a-z0-9]+)*)`/g)) names.add(name)
-  check(names.has('stc') && names.has('pragmatic-collaboration'), 'missing default skill references')
+  for (const name of ['pragmatic-collaboration', 'how', 'why', 'stc']) {
+    check(names.has(name), `missing default skill reference: ${name}`)
+  }
   if (checkout) {
     for (const child of readdirSync(root, { withFileTypes: true })) {
       if (child.isDirectory() && !child.name.startsWith('.')) names.add(child.name)

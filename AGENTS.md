@@ -12,7 +12,8 @@
 
 - 新任务开始时，用自己的话复述目标、预期结果和关键约束。目标明确时直接推进。目标或约束发生实质变化时，更新理解。
 - 每次面向用户的回复都列出影响当前决策的工程原则，说明每条原则具体改变了什么选择。短回复可用一行。原则写在对话里，不混入交付给其他读者的正文。遵循用户明确指定的输出格式。
-- 新会话按 [pragmatic-collaboration](skills/pragmatic-collaboration/SKILL.md) 处理协作与授权。首次用中文回复前必须读取独立的 [stc](skills/stc/SKILL.md) 入口，普通问答和进度通知也适用。入口内容仍在上下文中时直接沿用，丢失或更新后再读取。
+- 新会话首次回复前，由同一个 agent 并行读取 [pragmatic-collaboration](skills/pragmatic-collaboration/SKILL.md)、[how](skills/how/SKILL.md)、[why](skills/why/SKILL.md) 和 [stc](skills/stc/SKILL.md) 的入口。不支持并行读取时依次读取，不为此启动子代理。入口仍在上下文中时直接沿用，丢失或更新后再读取。
+- 运行机制、模块归属、架构分层与陌生系统导读按 How 处理。设计动机和取舍按 Why 核对历史依据。所有中文回复都遵循 STC。按需调查，不因读取入口就扫描项目或历史。
 - 维护仓库时以本仓库 `skills/` 的文件为准。其余按 [任务索引](README.md#choosing-a-skill) 选择，只读当前任务需要的流程。
 - 默认由单个 agent 完成。需要额外额度的多代理并行、重复评审和昂贵计算必须在已确认的授权与预算内。可撤销性不能代替授权。
 

@@ -37,7 +37,7 @@ Identify clients on the target device from the active host, available applicatio
 
 ## 3. Locate the active user instructions
 
-Read [the shared block](references/global-instructions.md) relative to the installed setup skill. Resolve the current user's actual configuration directories. Check that both default skills, `stc` and `pragmatic-collaboration`, have readable `SKILL.md` files in the client's skill locations. If either is missing, resolve the install gap before applying shared preferences for that client. Keep the language rules in STC. Copy only the shared block, including the two marker lines, without imports or checkout-specific paths.
+Read [the shared block](references/global-instructions.md) relative to the installed setup skill. Resolve the current user's actual configuration directories. Check that all four default skills, `pragmatic-collaboration`, `how`, `why` and `stc`, have readable `SKILL.md` files in the client's skill locations. Resolve missing entries before applying shared preferences for that client. Keep the detailed rules in their respective skills. Copy only the shared block, including the two marker lines, without imports or checkout-specific paths.
 
 | Client | User target |
 |---|---|
@@ -80,13 +80,13 @@ Report the following separately for each client. For partial installs, name the 
 | Stage | Evidence |
 |---|---|
 | Installed | The selected skill files and supporting resources are present in a location the client uses. Give the verified count and revision when known. |
-| Configured | The active user instructions contain the correct block, including the STC reference. Note whether it was updated or already current. |
+| Configured | The active user instructions contain the correct block, including all four default skill references. Note whether it was updated or already current. |
 | Loaded | Direct session evidence shows the updated user instructions were loaded. A file on disk or a skill name in a menu alone cannot establish this. |
-| Behavior verified | An ordinary Chinese question in a fresh session elicits the goal, relevant engineering principles and a clear answer. Report whether an STC read was actually observable. |
+| Behavior verified | A fresh session answers an ordinary Chinese question clearly, including its goal and relevant principles. Report which default skill reads were actually observable. Check parallel reading only if the client exposes that evidence. |
 
 **Manual Cursor setup.** If the settings interface cannot be read or edited, present the complete block once as copyable plain text. Tell the user to add it under **User Rules** or replace the existing block there. Preserve other rules. Mark this step as manual and unverified. Do not claim installation of a skill activated User Rules.
 
-When an authorized fresh session is available, use a neutral read-only question such as “训练日志里的 step 和优化器更新次数为什么可能不同？” Do not mention STC, ask for the goal or supply the expected response format in the probe. Do not launch extra paid sessions without authorization. If no such session is available, give the probe and leave the runtime result unverified. Never report configuration complete solely because the installer succeeded.
+When an authorized fresh session is available, use a neutral read-only question such as “训练日志里的 step 和优化器更新次数为什么可能不同？” For a combined architecture and rationale check in a real project, ask “这个模块由谁负责更新状态？当初为什么把它放在这一层？” Do not name the skills or prescribe a response format. Do not launch extra paid sessions without authorization. If no such session is available, give the probe and leave the runtime result unverified. Never report configuration complete solely because the installer succeeded.
 
 ## Offline check
 

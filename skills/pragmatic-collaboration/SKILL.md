@@ -36,7 +36,9 @@ Default to one agent. Use [delegation](playbooks/delegation.md) only when indepe
 
 | When the user needs | Read only the relevant guide |
 |---|---|
-| Current behavior, historical cause or downstream impact | [Investigation](playbooks/investigation.md) |
+| Runtime flow, module ownership, layers or an unfamiliar system | Use `how` when available. See [investigation](playbooks/investigation.md) for mixed questions or standalone use. |
+| Design rationale, changes to a decision or a threshold's origin | Use `why` when available. See [investigation](playbooks/investigation.md) for the evidence boundary. |
+| Downstream impact of a change | [Investigation](playbooks/investigation.md#what-could-change) |
 | A recommendation, a disputed conclusion or a choice under uncertainty | [Decisions](playbooks/decision-making.md) |
 | A pause, takeover or resumption | [Session resumption](playbooks/session-resumption.md) |
 | A private draft, development record or publication decision | [Document handling](references/documents.md) |

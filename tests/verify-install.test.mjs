@@ -74,6 +74,20 @@ test('nonempty Codex override takes precedence', t => {
   assert.match(run(1, ...checkout, ...codex), /managed block/)
 })
 
+test('a full installation requires how and why in both the template and the skill inventory', t => {
+  const { home, root, run } = fixture(t)
+  const source = join(home, 'source')
+  cpSync(join(repo, 'skills'), join(source, 'skills'), { recursive: true })
+  const template = join(source, 'skills/setup-skills-tools/references/global-instructions.md')
+  for (const name of ['how', 'why']) {
+    writeFileSync(template, block.replace('`' + name + '`', name))
+    const output = run(1, '--source', source, ...codex, '--files-only')
+    assert.match(output, new RegExp('missing default skill reference: ' + name))
+    rmSync(join(root, name, 'SKILL.md'))
+    assert.match(run(1, ...checkout, ...codex, '--files-only'), new RegExp('FAIL codex ' + name))
+  }
+})
+
 test('no installation, missing references and linked skill directories fail', t => {
   const { home, root, run } = fixture(t)
   const args = [...checkout, ...codex, '--files-only']

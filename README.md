@@ -36,7 +36,9 @@ After a manual installation, or if an agent stopped after copying files, ask an 
 
 Setup merges the shared block into the active [Codex user instructions](https://developers.openai.com/codex/guides/agents-md) and [Claude Code user instructions](https://code.claude.com/docs/en/memory). If the agent cannot access [Cursor User Rules](https://cursor.com/docs/context/rules), paste the block it returns into **Customize → Rules → User Rules**. Keep personal edits outside the block.
 
-The block points to the independent [stc skill](skills/stc/SKILL.md) for all Chinese replies, including ordinary questions. To check default behavior, start a fresh chat and ask “训练日志里的 step 和优化器更新次数为什么可能不同？” Look for a restated goal, the principles behind the answer and a clear explanation. A response that sounds right alone cannot establish that the client read the skill.
+The block asks one agent to read the `pragmatic-collaboration`, `how`, `why` and `stc` entries in parallel at the start of a session. Clients without parallel reads can open them sequentially. The agent reuses those entries and follows only the guidance relevant to the question. Loading the defaults does not start subagents, scan code or search history. STC applies to all Chinese replies.
+
+To check default behavior in a fresh chat, ask “训练日志里的 step 和优化器更新次数为什么可能不同？” Look for a restated goal, the principles behind the answer and a clear explanation. A response alone cannot establish which files the client read or whether it read them concurrently.
 
 ## Verify an installation
 
@@ -66,7 +68,9 @@ Choose the smallest scope that answers the question. Each `SKILL.md` tells you w
 | Start with | Use it for | Example |
 |---|---|---|
 | [setup-skills-tools](skills/setup-skills-tools/SKILL.md) | Install and initialize from a repository link, refresh or preview | Preview the shared rules for this device without writing anything. |
-| [pragmatic-collaboration](skills/pragmatic-collaboration/SKILL.md) | Goals, decisions, investigation, authorization and handoff | Why was this design chosen? |
+| [pragmatic-collaboration](skills/pragmatic-collaboration/SKILL.md) | Goals, decisions, investigation, authorization and handoff | Which option fits our constraints? |
+| [how](skills/how/SKILL.md) | Runtime flow, module ownership, layering and onboarding | 我第一次看这个训练框架。更新计数器由哪个模块维护？从哪里读起？ |
+| [why](skills/why/SKILL.md) | Historical design decisions, evidence and tradeoffs | 当初为什么按优化器更新次数保存断点？这个约束今天还成立吗？ |
 | [bro](skills/bro/SKILL.md) | Restate one reply plainly | 用更简单的话解释上一条回复，保留原来的数字和限制。 |
 | [catch-up](skills/catch-up/SKILL.md) | Changes in this chat and outstanding decisions | 从我上次发言到现在，有什么变化？还有什么需要我决定？ |
 | [ketchup-video](skills/ketchup-video/SKILL.md) | An explicitly requested subtitled progress video | 用已有图表做一个简短的进度视频，待决定事项用文字列出。 |
@@ -76,6 +80,8 @@ Choose the smallest scope that answers the question. Each `SKILL.md` tells you w
 | [reframe](skills/reframe/SKILL.md) | Clarify an ambiguous problem and find the right concepts | “通信慢”可能指哪些不同的问题？怎么区分？ |
 | [sharpen](skills/sharpen/SKILL.md) | Turn a known goal into a prompt with a checkable result | 帮我把“比较两次训练吞吐量”改写成可复核的请求。 |
 | [stc](skills/stc/SKILL.md) | Clear technical Chinese for chat, documentation, research, UI and instructions | 怎样向未参与实验的人解释一次续训偏差？ |
+
+For a combined design question, trace the current mechanism with `how` and check the recorded motivation with `why`. Explain the two together and label any inferred rationale. Either skill also works on its own. For example, “为什么这次训练卡住了？” calls for evidence from the stalled run. “当初为什么采用这个超时阈值？” calls for the decision history.
 
 Use [session resumption](skills/pragmatic-collaboration/playbooks/session-resumption.md) for an existing handoff. Use `recall` when evidence is scattered across runs or revisions. It can work from project artifacts alone and does not transfer chats between devices. For an update confined to this conversation, use `catch-up`. The optional video version needs an available renderer and a way to inspect the result. It falls back to text when either is missing.
 

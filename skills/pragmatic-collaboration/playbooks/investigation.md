@@ -1,14 +1,16 @@
 # Investigation
 
-Identify the question that changes the answer. Keep a read-only investigation read-only. Pick one path below or combine them when the user asks for both mechanism and motivation.
+Identify the question that changes the answer. Keep an explanation read-only and use one agent by default. Reuse already loaded skill entries. If a specialist skill is absent, the directions below are sufficient for a focused investigation.
 
 ## How it works
 
-Start from one real input. Follow the selected configuration through the entry point, state owner, transformation and observable result. Check the enabled path against its caller or a trace. Separate what can run from what actually ran. Name the first point where behavior depends on data, flags or execution order.
+Use `how` for runtime behavior, placement, layering or onboarding. Trace an input through the active entry point, decision owner and observable result. Point a new reader to the caller, the invariant and a check. Distinguish the path the code allows from the one actually observed.
 
 ## Why it was designed this way
 
-Find the change that introduced the decision and any revision that altered it. Prefer design records, commit explanations, review discussions and issue reports. Verify that the original constraint still applies today. Code shows the present tradeoff. Attribute intent only to a supporting record. Label a plausible reconstruction when the record is silent.
+Use `why` for design decisions. Find the original decision and later changes in commits, discussions or design records. Cite the evidence for intent. Mark reconstruction as inference when records are silent.
+
+For a combined question, answer the current mechanism and its motivation together. Reuse the same example while keeping their evidence distinct. If the user asks why a specific execution failed, investigate the observed failure before looking for a historical explanation.
 
 ## What could change
 
