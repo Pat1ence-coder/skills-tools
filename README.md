@@ -71,6 +71,8 @@ Choose the smallest scope that answers the question. Each `SKILL.md` tells you w
 | [pragmatic-collaboration](skills/pragmatic-collaboration/SKILL.md) | Goals, decisions, investigation, authorization and handoff | Which option fits our constraints? |
 | [how](skills/how/SKILL.md) | Runtime flow, module ownership, layering and onboarding | 我第一次看这个训练框架。更新计数器由哪个模块维护？从哪里读起？ |
 | [why](skills/why/SKILL.md) | Historical design decisions, evidence and tradeoffs | 当初为什么按优化器更新次数保存断点？这个约束今天还成立吗？ |
+| [teach](skills/teach/SKILL.md) | Guide a learner through a system or algorithm using a worked example | 我懂单卡训练。用一个小例子带我弄懂多个副本怎么算平均损失。 |
+| [technical-writing](skills/technical-writing/SKILL.md) | Draft, revise or review technical documents in Chinese or English | 帮我审阅这份性能报告，检查哪些结论超出了计时范围。 |
 | [bro](skills/bro/SKILL.md) | Restate one reply plainly | 用更简单的话解释上一条回复，保留原来的数字和限制。 |
 | [catch-up](skills/catch-up/SKILL.md) | Changes in this chat and outstanding decisions | 从我上次发言到现在，有什么变化？还有什么需要我决定？ |
 | [ketchup-video](skills/ketchup-video/SKILL.md) | An explicitly requested subtitled progress video | 用已有图表做一个简短的进度视频，待决定事项用文字列出。 |
@@ -84,6 +86,14 @@ Choose the smallest scope that answers the question. Each `SKILL.md` tells you w
 For a combined design question, trace the current mechanism with `how` and check the recorded motivation with `why`. Explain the two together and label any inferred rationale. Either skill also works on its own. For example, “为什么这次训练卡住了？” calls for evidence from the stalled run. “当初为什么采用这个超时阈值？” calls for the decision history.
 
 Use [session resumption](skills/pragmatic-collaboration/playbooks/session-resumption.md) for an existing handoff. Use `recall` when evidence is scattered across runs or revisions. It can work from project artifacts alone and does not transfer chats between devices. For an update confined to this conversation, use `catch-up`. The optional video version needs an available renderer and a way to inspect the result. It falls back to text when either is missing.
+
+### Writing and teaching
+
+Use `technical-writing` for the document and `teach` for the learner's next question. For a tutorial, one agent can use both on demand. Neither changes the four session defaults. Each works on its own.
+
+For example, “帮我把这份续训笔记改成操作指南” calls for prerequisites, steps and a way to recognize success. “带我理解续训后第一批数据从哪里来” calls for tracing one example through the saved position and the next read.
+
+The [STC editing rules](skills/stc/rules/for-all.md) adapt pstack's `unslop` guidance, including rule 27 on generic claims. The [ML writing examples](skills/stc/examples/ml-writing.md) illustrate wording under stated assumptions. Use the project's own evidence for implementation details and measured results.
 
 ### Capture working preferences across chats
 

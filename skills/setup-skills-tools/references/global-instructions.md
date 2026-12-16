@@ -16,6 +16,7 @@
 
 ## 按需选择已安装的 skill
 
+- 撰写、改写或审阅技术文稿用 `technical-writing`。带读者逐步理解系统或算法用 `teach`。编写教程时可由同一个 agent 结合两者。
 - 开发与评审用 `pragmatic-code-engineering`，正确性与性能验证用 `pragmatic-verification`。
 - 训练系统与分布式排障用 `ml-infra`，算法推导与实现分析用 `ml-algorithm`，实验设计与结果解读用 `ml-experiment`。
 - 通俗重述上一条回复用 `bro`，同步本次会话进展用 `catch-up`。仅在用户明确要求视频回顾时用 `ketchup-video`。
