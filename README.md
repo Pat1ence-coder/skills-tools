@@ -38,6 +38,8 @@ Setup merges the shared block into the active [Codex user instructions](https://
 
 The block asks one agent to read the `pragmatic-collaboration`, `how`, `why` and `stc` entries in parallel at the start of a session. Clients without parallel reads can open them sequentially. The agent reuses those entries and follows only the guidance relevant to the question. Loading the defaults does not start subagents, scan code or search history. STC applies to all Chinese replies.
 
+The [shared instructions](skills/setup-skills-tools/references/global-instructions.md) require separate confirmation of a Git commit and its authorship. An explicit commit request covers the action. The agent reuses an identity only when the user's approval covers this repository and commit. Otherwise, it checks up to five recent commits and asks about the author and any co-authors. Setup stores no Git identity and leaves Git configuration unchanged.
+
 To check default behavior in a fresh chat, ask “训练日志里的 step 和优化器更新次数为什么可能不同？” Look for a restated goal, the principles behind the answer and a clear explanation. A response alone cannot establish which files the client read or whether it read them concurrently.
 
 ## Verify an installation
